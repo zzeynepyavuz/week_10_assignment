@@ -1,0 +1,32 @@
+class Node:
+    def __init__(self, content):
+        self.content = content
+        self.next = None
+class linked_list:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+    def add_rear(self, new):
+        new_node = Node(new)
+        if self.rear == None:
+            self.front = new_node
+            self.rear = new_node
+        else:
+            self.rear.next = new_node
+            self.rear = new_node
+    def print_list(self):
+        pass
+        temp = self.front
+        while temp != None:
+            word = temp.content
+            for i in range(len(word)):
+                print(word[i], end=" ")
+            print()
+            temp = temp.next
+
+my_str = "Easy linked list code"
+words = my_str.split(' ')
+ll = linked_list()
+for word in words:
+    ll.add_rear(word)
+ll.print_list()
